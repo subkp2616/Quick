@@ -1,0 +1,86 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/view_feed_search">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td colspan="2"><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" /></td>#}
+{#      <td><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">s no </th>#}
+{#      <td>user info </td>#}
+{#      <td>feedback</td>#}
+{#      <td>date</td>#}
+{#    </tr>#}
+{#      {% for i in data %}#}
+{#    <tr>#}
+{#      <th scope="row">{{ forloop.counter }}&nbsp;</th>#}
+{#      <td>{{ i.USER.name }}&nbsp;</td>#}
+{#      <td>{{ i.feedback }}&nbsp;</td>#}
+{#      <td>{{ i.date }}&nbsp;</td>#}
+{#    </tr>#}
+{#      {% endfor %}#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+{% block body %}
+<body>
+<div class="container my-4">
+  <form id="form1" name="form1" method="post" action="/view_feed_search" class="mb-4">
+    <div class="row mb-3">
+      <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+      <div class="col-sm-7">
+        <input type="text" name="textfield" id="textfield" class="form-control" placeholder="Search User name" />
+      </div>
+      <div class="col-sm-3">
+        <button type="submit" name="Submit" id="Submit" class="btn btn-primary w-100">Submit</button>
+      </div>
+    </div>
+  </form>
+
+
+  <!-- Feedback Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">S No</th>
+          <th scope="col">User Info</th>
+          <th scope="col">Feedback</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in data %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ i.USER.name }}</td>
+          <td>{{ i.feedback_text }}</td>
+          <td>{{ i.date }}</td>
+        </tr>
+        {% endfor %}
+        {% if not data %}
+        <tr>
+          <td colspan="4" class="text-center">No feedback found</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+{% endblock %}

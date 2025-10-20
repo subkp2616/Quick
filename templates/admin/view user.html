@@ -1,0 +1,85 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/view_user_search" enctype="multipart/form-data">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td colspan="2"><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" /></td>#}
+{#      <td colspan="2"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">sl no </th>#}
+{#      <td>name</td>#}
+{#      <td>contact info</td>#}
+{#      <td>address</td>#}
+{#      <td>image</td>#}
+{##}
+{#    </tr>#}
+{#      {% for i in data %}#}
+{#    <tr>#}
+{#      <th scope="row">&nbsp;{{ forloop.counter }}</th>#}
+{#      <td>{{ i.name }}&nbsp;</td>#}
+{#      <td>&nbsp;{{ i.phone }}{{ i.email }}</td>#}
+{#      <td>{{ i.place }}{{ i.pin }}{{ i.post }}&nbsp;</td>#}
+{#      <td><img src="{{ i.image.url }}"height="100" width="100"></td>#}
+{##}
+{#    </tr>#}
+{#      {% endfor %}#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{% extends 'admin/adminindex1.html' %}
+{% block body %}
+<body>
+<div class="container my-4">
+  <form id="form1" name="form1" method="post" action="/view_user_search" enctype="multipart/form-data" class="mb-4">
+    <div class="row mb-3">
+      <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+      <div class="col-sm-7">
+        <input type="text" name="textfield" id="textfield" class="form-control" placeholder="Enter name" />
+      </div>
+      <div class="col-sm-3">
+        <button type="submit" name="Submit" id="Submit" class="btn btn-primary w-100">Submit</button>
+      </div>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+      <tr>
+        <th scope="col">Sl No</th>
+        <th scope="col">Name</th>
+        <th scope="col">Contact Info</th>
+        <th scope="col">Address</th>
+        <th scope="col">Image</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in data %}
+      <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ i.name }}</td>
+        <td>{{ i.phone }}<br>{{ i.email }}</td>
+        <td>{{ i.place }}, {{ i.pin }}, {{ i.post }}</td>
+        <td>
+          <img src="{{ i.image.url }}" alt="User Image" class="img-thumbnail" style="height: 100px; width: 100px;" />
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+</body>
+{% endblock %}
+

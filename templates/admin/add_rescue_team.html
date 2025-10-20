@@ -1,0 +1,177 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/add_rescue_team_post">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" /></td>#}
+{#    </tr>#}
+{##}
+{#    <tr>#}
+{#      <th scope="row">total_memb</th>#}
+{#      <td><label for="textfield"></label>#}
+{#      <input type="text" name="textfield8" id="textfield" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact</th>#}
+{#      <td><label for="label"></label>#}
+{#      <input type="text" name="textfield2" id="label" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">details</th>#}
+{#      <td><label for="label2"></label>#}
+{#      <input type="text" name="textfield3" id="label2" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact 1 </th>#}
+{#      <td><label for="label3"></label>#}
+{#      <input type="text" name="textfield4" id="label3" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact 2 </th>#}
+{#      <td><label for="label4"></label>#}
+{#      <input type="text" name="textfield5" id="label4" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">user name </th>#}
+{#      <td><label for="label5"></label>#}
+{#      <input type="text" name="textfield6" id="label5" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">password</th>#}
+{#      <td><label for="label6"></label>#}
+{#      <input type="text" name="textfield7" id="label6" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th colspan="2" scope="row"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></th>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <div class="container py-4">
+    <!-- Form to add a rescue team -->
+    <form id="form1" name="form1" method="post" action="/add_rescue_team_post">
+
+      <!-- Name input field -->
+      <div class="mb-3 row">
+        <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield" id="textfield" class="form-control" required
+            pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed." />
+        </div>
+      </div>
+
+      <!-- Total Members input field -->
+      <div class="mb-3 row">
+        <label for="textfield8" class="col-sm-2 col-form-label">Total Members</label>
+        <div class="col-sm-10">
+          <input type="number" name="textfield1" id="textfield1" class="form-control" required
+          />
+        </div>
+      </div>
+
+      <!-- Contact input field -->
+      <div class="mb-3 row">
+        <label for="textfield2" class="col-sm-2 col-form-label">Contact</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield2" id="textfield2" class="form-control" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits." />
+        </div>
+      </div>
+
+      <!-- Details input field -->
+      <div class="mb-3 row">
+        <label for="textfield3" class="col-sm-2 col-form-label">Details</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield3" id="textfield3" class="form-control" required
+           pattern="^[A-Za-z0-9\s,.'-]{10,200}$"
+           title="Details should be between 10 and 200 characters long and may include letters, numbers, spaces, commas, periods, and hyphens." />
+        </div>
+      </div>
+
+      <!-- Contact 1 input field -->
+      <div class="mb-3 row">
+        <label for="textfield4" class="col-sm-2 col-form-label">Contact 1</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield4" id="textfield4" class="form-control" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits." />
+        </div>
+      </div>
+
+      <!-- Contact 2 input field -->
+      <div class="mb-3 row">
+        <label for="textfield5" class="col-sm-2 col-form-label">Contact 2</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield5" id="textfield5" class="form-control" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits." />
+        </div>
+      </div>
+
+        <!-- Latitude input field -->
+      <div class="mb-3 row">
+        <label for="textfield9" class="col-sm-2 col-form-label">Latitude</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield6" id="textfield6" class="form-control" required
+           pattern="^-?([1-8]?[0-9](\.\d+)?|90(\.0+)?)$"
+           title="Enter a valid latitude between -90 and 90" />
+        </div>
+      </div>
+
+         <!-- Longtitude input field -->
+      <div class="mb-3 row">
+        <label for="textfield8" class="col-sm-2 col-form-label">Longtitude</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield7" id="textfield7" class="form-control" required
+           pattern="^-?(1?[0-7]?[0-9](\.\d+)?|180(\.0+)?)$"
+           title="Enter a valid longitude between -180 and 180" />
+        </div>
+      </div>
+
+      <!-- Username input field -->
+      <div class="mb-3 row">
+        <label for="textfield6" class="col-sm-2 col-form-label">Username</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield8" id="textfield8" class="form-control" required
+       pattern="^[A-Za-z0-9_-]{3,15}$"
+       title="Username should be 3-15 characters long, and can contain letters, numbers, dashes, and underscores." />
+        </div>
+      </div>
+
+      <!-- Password input field -->
+      <div class="mb-3 row">
+        <label for="textfield7" class="col-sm-2 col-form-label">Password</label>
+        <div class="col-sm-10">
+          <input type="password" name="textfield9" id="textfield9" class="form-control" required
+       pattern="^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+       title="Password must be at least 8 characters long, include at least one letter, one number, and one special character." />
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="mb-3 row">
+        <div class="col-sm-10 offset-sm-2">
+          <center><button type="submit" name="Submit" class="btn btn-primary">Submit</button></center>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</body>
+{% endblock %}
+

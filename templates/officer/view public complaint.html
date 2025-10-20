@@ -1,0 +1,63 @@
+{% extends 'officer/index.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Complaints</title>
+  <!-- Bootstrap CSS -->
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">#}
+</head>
+
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4">Public Complaints </h2>
+
+    <form id="form1" name="form1" method="post" action="/officer_view_public_complaint">
+      <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">S. No</th>
+            <th scope="col">Name</th>
+            <th scope="col">Image</th>
+            <th scope="col">Date</th>
+            <th scope="col">Latitude</th>
+            <th scope="col">Longtitude</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ i.USER.name }}</td>
+            <td><img src="{{ i.image.url }}" width="100" height="100"></td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.lat }}</td>
+            <td>{{ i.long }}</td>
+
+            <td>
+            <a href="https://www.google.com/maps?q={{ i.lat }},{{ i.long }}" class="btn btn-info btn-sm" target="_blank">View on Google Maps</a>
+
+                {% if i.reply == 'pending' %}
+              <a href="/public_complaint_reply/{{ i.id }}#a" class="btn btn-warning btn-sm">Take Action</a>
+                {% else %}
+                {{ i.reply }}
+                {% endif %}
+
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS (Optional for interactive components like tooltips, modals) -->
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>#}
+</body>
+</html>
+
+{% endblock %}

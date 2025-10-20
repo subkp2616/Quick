@@ -1,0 +1,99 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/view_emerge_search">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td colspan="2"><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" /></td>#}
+{#      <td colspan="2"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">sl no </th>#}
+{#      <td>name</td>#}
+{#      <td>rescue_id</td>#}
+{#      <td>emergency</td>#}
+{#      <td>date</td>#}
+{#      <td>lat</td>#}
+{#      <td>lon</td>#}
+{#      <td>status</td>#}
+{#    </tr>#}
+{#      {% for i in data %}#}
+{#    <tr>#}
+{#      <th scope="row">&nbsp;{{ forloop.counter }}</th>#}
+{#      <td>{{ i.USER.name }}&nbsp;</td>#}
+{#      <td>&nbsp;{{ i.RESC_id.name }}</td>#}
+{#      <td>{{ i.emergency }}&nbsp;</td>#}
+{#      <td>{{ i.date}}&nbsp;</td>#}
+{#      <td>{{ i.lat}}&nbsp;</td>#}
+{#      <td>{{ i.lon }}&nbsp;</td>#}
+{#      <td>{{ i.status }}&nbsp;</td>#}
+{#    </tr>#}
+{#      {% endfor %}#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <!-- Bootstrap container for form -->
+  <div class="container py-4">
+    <form id="form1" name="form1" method="post" action="/view_emerge_search">
+
+      <!-- Form group for name input and submit button -->
+      <div class="mb-3 row">
+        <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-8">
+          <input type="text" name="textfield" id="textfield" class="form-control" />
+        </div>
+        <div class="col-sm-2">
+          <button type="submit" name="Submit" class="btn btn-primary w-100">Submit</button>
+        </div>
+      </div>
+
+      <!-- Table for displaying the emergency data -->
+      <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+          <tr>
+            <th scope="col">Sl No</th>
+            <th scope="col">Name</th>
+            <th scope="col">Rescue ID</th>
+            <th scope="col">Emergency</th>
+            <th scope="col">Date</th>
+            <th scope="col">Lat</th>
+            <th scope="col">Lon</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ i.USER.name }}</td>
+            <td>{{ i.RESC_id.name }}</td>
+            <td>{{ i.emergency }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.lat }}</td>
+            <td>{{ i.lon }}</td>
+            <td>{{ i.status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </form>
+  </div>
+</body>
+{% endblock %}

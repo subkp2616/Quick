@@ -1,0 +1,83 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/edit_department_post">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" value="{{ data.department_name}}"  /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact</th>#}
+{#      <td><label for="label"></label>#}
+{#      <input type="text" name="textfield2" id="label" value="{{ data.contact }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">details</th>#}
+{#      <td><label for="label2"></label>#}
+{#      <input type="text" name="textfield3" id="label2" value="{{ data.details }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th colspan="2" scope="row"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></th>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <div class="container py-4">
+    <!-- Form to edit department -->
+    <form id="form1" name="form1" method="post" action="/edit_department_post">
+
+      <!-- Name input field -->
+      <div class="mb-3 row">
+        <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield" id="textfield" class="form-control" value="{{ data.department_name }}" required
+            pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed." />
+        </div>
+      </div>
+
+      <!-- Contact input field -->
+      <div class="mb-3 row">
+        <label for="textfield2" class="col-sm-2 col-form-label">Contact</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield2" id="textfield2" class="form-control" value="{{ data.contact }}" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits." />
+        </div>
+      </div>
+
+      <!-- Details input field -->
+      <div class="mb-3 row">
+        <label for="textfield3" class="col-sm-2 col-form-label">Details</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield3" id="textfield3" class="form-control" value="{{ data.details }}" required
+           pattern="^[A-Za-z0-9\s,.'-]{10,200}$"
+           title="Details should be between 10 and 200 characters long and may include letters, numbers, spaces, commas, periods, and hyphens." />
+        </div>
+      </div>
+
+      <!-- Submit button -->
+      <div class="mb-3 row">
+        <div class="col-sm-10 offset-sm-2">
+          <center><button type="submit" name="Submit" class="btn btn-primary">Submit</button></center>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</body>
+{% endblock %}

@@ -1,0 +1,101 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="/edit_rescue_team_post">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">name</th>#}
+{#      <td><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" value="{{ data.name }}" /></td>#}
+{#    </tr>#}
+{##}
+{#    <tr>#}
+{#      <th scope="row">total_memb</th>#}
+{#      <td><label for="textfield"></label>#}
+{#      <input type="text" name="textfield8" id="textfield" value="{{ data.total_memb }}" /></td>#}
+{#    </tr>#}
+{##}
+{#    <tr>#}
+{#      <th scope="row">details</th>#}
+{#      <td><label for="label2"></label>#}
+{#      <input type="text" name="textfield3" id="label2" value="{{ data.lat }}{{ data.long }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact 1 </th>#}
+{#      <td><label for="label3"></label>#}
+{#      <input type="text" name="textfield4" id="label3" value="{{ data.contact1 }}"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">contact 2 </th>#}
+{#      <td><label for="label4"></label>#}
+{#      <input type="text" name="textfield5" id="label4" value="{{ data.contact2 }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th colspan="2" scope="row"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></th>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <div class="container py-4">
+    <form id="form1" name="form1" method="post" action="/edit_rec_tm_post">
+
+      <!-- Name input -->
+      <div class="mb-3 row">
+        <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield" id="textfield" class="form-control" value="{{ data.name }}" required
+            pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed."/>
+        </div>
+      </div>
+
+      <!-- Total members input -->
+      <div class="mb-3 row">
+        <label for="textfield8" class="col-sm-2 col-form-label">Total Members</label>
+        <div class="col-sm-10">
+          <input type="number" name="textfield8" id="textfield8" class="form-control" value="{{ data.total_memb }}" />
+        </div>
+      </div>
+
+      <!-- Contact 1 input -->
+      <div class="mb-3 row">
+        <label for="textfield4" class="col-sm-2 col-form-label">Contact 1</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield4" id="textfield4" class="form-control" value="{{ data.contact1 }}" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits."/>
+        </div>
+      </div>
+
+      <!-- Contact 2 input -->
+      <div class="mb-3 row">
+        <label for="textfield5" class="col-sm-2 col-form-label">Contact 2</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield5" id="textfield5" class="form-control" value="{{ data.contact2 }}" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits."/>
+        </div>
+      </div>
+
+      <!-- Submit button -->
+      <div class="mb-3 row">
+        <div class="col-sm-10 offset-sm-2">
+          <center><button type="submit" name="Submit" class="btn btn-primary">Submit</button></center>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</body>
+{% endblock %}

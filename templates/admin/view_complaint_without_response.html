@@ -1,0 +1,82 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">s no </th>#}
+{#      <td>user info</td>#}
+{#      <td>department</td>#}
+{#      <td>image</td>#}
+{#      <td>date</td>#}
+{#      <td>lat</td>#}
+{#      <td>long</td>#}
+{#      <td>reply</td>#}
+{#      <td>status</td>#}
+{#    </tr>#}
+{#     {% for i in data %}#}
+{#    <tr>#}
+{#      <th scope="row">{{ forloop.counter }}&nbsp;</th>#}
+{#      <td>{{ i.USER.name }}&nbsp;</td>#}
+{#      <td>{{ i.DEPARTMENT.department_name }}&nbsp;</td>#}
+{#      <td><img src="{{ i.image.url }}"&nbsp; height="100" width="100"></td>#}
+{#      <td>{{ i.date }}&nbsp;</td>#}
+{#      <td>{{ i.lat }}&nbsp;</td>#}
+{#      <td>{{ i.long }}&nbsp;</td>#}
+{#      <td>{{ i.reply }}&nbsp;</td>#}
+{#      <td><a href="take_action/{{ i.id }}">Take Action Against Officer</a></td>#}
+{#    </tr>#}
+{#      {% endfor %}#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <!-- Bootstrap container for the form -->
+  <div class="container py-4">
+    <form id="form1" name="form1" method="post" action="">
+      <!-- Table styled with Bootstrap classes -->
+      <table class="table table-bordered table-hover">
+      <thead class="table-dark">
+          <tr>
+            <th scope="col">S No</th>
+            <th scope="col">User Info</th>
+            <th scope="col">Department</th>
+            <th scope="col">Image</th>
+            <th scope="col">Date</th>
+            <th scope="col">Lat</th>
+            <th scope="col">Long</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ i.USER.name }}</td>
+            <td>{{ i.DEPARTMENT.department_name }}</td>
+            <td><img src="{{ i.image.url }}" height="100" width="100" class="img-fluid" alt="Image"></td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.lat }}</td>
+            <td>{{ i.long }}</td>
+            <td>{{ i.status }}</td>
+            <td><a href="take_action/{{ i.id }}" class="btn btn-danger btn-sm">Take Action Against Officer</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </form>
+  </div>
+</body>
+{% endblock %}

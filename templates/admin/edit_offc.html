@@ -1,0 +1,171 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{#{% extends 'admin/adminindex1.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#<form action="/edit_officer_POST" method="post" enctype="multipart/form-data" name="form1" id="form1">#}
+{#  <table width="510" border="1" cellspacing="4" cellpadding="4">#}
+{#      <tr>#}
+{#          <th width="121" scope="row">department</th>#}
+{#          <td><select name="select">#}
+{#              {% for i in val %}#}
+{#              <option value="{{ i.id }}">{{ i.department_name }}</option>#}
+{#              {% endfor %}#}
+{#          </select></td>#}
+{#      </tr>#}
+{#    <tr>#}
+{#      <th width="121" scope="row">name</th>#}
+{#      <td colspan="2"><label for="textfield"></label>#}
+{#      <input type="text" name="textfield" id="textfield" value="{{ i.name }}"/></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">image</th>#}
+{#      <td width="355"><label for="label"></label>#}
+{#        <label for="file"></label>#}
+{#      <input type="file" name="file" id="file" value="{{ i.image }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">email</th>#}
+{#      <td colspan="2"><label for="label"></label>#}
+{#      <input type="text" name="textfield2" id="label" value="{{ i.email }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">phone</th>#}
+{#      <td colspan="2"><label for="label2"></label>#}
+{#      <input type="text" name="textfield3" id="label2" value="{{ i.phone }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">place</th>#}
+{#      <td colspan="2"><label for="label3"></label>#}
+{#      <input type="text" name="textfield4" id="label3" value="{{ i.place }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">pin</th>#}
+{#      <td colspan="2"><label for="label4"></label>#}
+{#      <input type="text" name="textfield5" id="label4" value="{{ i.pin }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">post</th>#}
+{#      <td colspan="2"><label for="label5"></label>#}
+{#      <input type="text" name="textfield6" id="label5" value="{{ i.post }}" /></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th scope="row">district</th>#}
+{#      <td colspan="2"><label for="label6"></label>#}
+{#      <input type="text" name="textfield7" id="label6" value="{{ i.district }}" /></td>#}
+{#    </tr>#}
+{##}
+{#    <tr>#}
+{#      <th colspan="3" scope="row"><label for="Submit"></label>#}
+{#      <input type="submit" name="Submit" value="Submit" id="Submit" /></th>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'admin/adminindex1.html' %}
+
+{% block body %}
+<body>
+  <div class="container py-4">
+    <form action="/edit_officer_POST" method="post" enctype="multipart/form-data" name="form1" id="form1">
+
+      <!-- Department select dropdown -->
+      <div class="mb-3 row">
+        <label for="department" class="col-sm-2 col-form-label">Department</label>
+        <div class="col-sm-10">
+          <select name="select" id="department" class="form-select">
+            {% for i in val %}
+              <option value="{{ i.id }}" {% if i.id == selected_department_id %}selected{% endif %}>{{ i.department_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <!-- Name input -->
+      <div class="mb-3 row">
+        <label for="textfield" class="col-sm-2 col-form-label">Name</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield" id="textfield" class="form-control" value="{{ i.name }}"  required
+            pattern="[A-Za-z\s]+" title="Only letters and spaces are allowed." />
+        </div>
+      </div>
+
+      <!-- Image upload -->
+      <div class="mb-3 row">
+        <label for="file" class="col-sm-2 col-form-label">Image</label>
+        <div class="col-sm-10">
+          <input type="file" name="file" id="file" class="form-control" value="{{ i.image }}" />
+        </div>
+      </div>
+
+      <!-- Email input -->
+      <div class="mb-3 row">
+        <label for="textfield2" class="col-sm-2 col-form-label">Email</label>
+        <div class="col-sm-10">
+          <input type="email" name="textfield2" id="textfield2" class="form-control" value="{{ i.email }}" required
+       pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+       title="Please enter a valid email address." />
+        </div>
+      </div>
+
+      <!-- Phone input -->
+      <div class="mb-3 row">
+        <label for="textfield3" class="col-sm-2 col-form-label">Phone</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield3" id="textfield3" class="form-control" value="{{ i.phone }}" required
+           pattern="[6789][0-9]{9}" title="Contact number must be exactly 10 digits." />
+        </div>
+      </div>
+
+      <!-- Place input -->
+      <div class="mb-3 row">
+        <label for="textfield4" class="col-sm-2 col-form-label">Place</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield4" id="textfield4" class="form-control" value="{{ i.place }}" />
+        </div>
+      </div>
+
+      <!-- Pin input -->
+      <div class="mb-3 row">
+        <label for="textfield5" class="col-sm-2 col-form-label">Pin</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield5" id="textfield5" class="form-control" value="{{ i.pin }}" required
+       pattern="^\d{6}$"
+       title="Pincode must be exactly 6 digits."/>
+        </div>
+      </div>
+
+      <!-- Post input -->
+      <div class="mb-3 row">
+        <label for="textfield6" class="col-sm-2 col-form-label">Post</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield6" id="textfield6" class="form-control" value="{{ i.post }}" />
+        </div>
+      </div>
+
+      <!-- District input -->
+      <div class="mb-3 row">
+        <label for="textfield7" class="col-sm-2 col-form-label">District</label>
+        <div class="col-sm-10">
+          <input type="text" name="textfield7" id="textfield7" class="form-control" value="{{ i.district }}" />
+        </div>
+      </div>
+
+      <!-- Submit button -->
+      <div class="mb-3 row">
+        <div class="col-sm-10 offset-sm-2">
+          <center><button type="submit" name="Submit" class="btn btn-primary">Submit</button></center>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</body>
+{% endblock %}

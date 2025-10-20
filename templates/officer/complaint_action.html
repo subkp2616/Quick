@@ -1,0 +1,68 @@
+{#{% extends 'officer/index.html'%}#}
+{#{% block body %}#}
+{##}
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form id="form1" name="form1" method="post" action="">#}
+{#  <table width="200" border="1" cellspacing="4" cellpadding="4">#}
+{#    <tr>#}
+{#      <th scope="row">reply</th>#}
+{#      <td><label for="textarea"></label>#}
+{#      <textarea name="reply" id="textarea"></textarea></td>#}
+{#    </tr>#}
+{#    <tr>#}
+{#      <th colspan="2" scope="row"><label for="Submit"></label>#}
+{#      <input type="submit" name="submit" value="Submit" id="Submit" /></th>#}
+{#    </tr>#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'officer/index.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reply to Complaint</title>
+  <!-- Bootstrap CSS -->
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">#}
+</head>
+
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4">Reply to Complaint</h2>
+
+    <form id="form1" name="form1" method="post" action="">
+      <table class="table table-bordered">
+        <tr>
+          <th scope="row">Reply</th>
+          <td>
+            <textarea name="reply" id="textarea" class="form-control" rows="4"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" class="text-center">
+            <button type="submit" name="submit" value="Submit" class="btn btn-primary">Submit</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS (Optional for interactive components like tooltips, modals) -->
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>#}
+</body>
+</html>
+
+{% endblock %}
